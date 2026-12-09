@@ -121,7 +121,18 @@ export default function AuthForm({ mode }) {
           if (sessionError) throw sessionError;
         }
 
-        router.push("/dashboard");
+        // Redirect to the requested page after login
+        const params = new URLSearchParams(window.location.search);
+        const requestedPath = params.get("next");
+
+        const destination =
+          requestedPath &&
+          requestedPath.startsWith("/") &&
+          !requestedPath.startsWith("//")
+            ? requestedPath
+            : "/dashboard";
+
+        router.push(destination);
         router.refresh();
       }
     } catch (err) {

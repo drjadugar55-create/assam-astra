@@ -852,3 +852,323 @@
     padding: 14px 8px;
   }
 }
+
+/* =====================================
+   CENTRAL QUESTION BANK
+   Scoped styles - does not affect others
+===================================== */
+
+.question-bank-page {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 35px 24px 70px;
+}
+
+.question-bank-page section {
+  display: block;
+  width: 100%;
+  margin: 24px 0;
+  padding: 24px;
+  background: #112237;
+  border: 1px solid #293b50;
+  border-radius: 14px;
+}
+
+.question-bank-page h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.question-bank-page h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.question-bank-page label {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.question-bank-page input,
+.question-bank-page select,
+.question-bank-page textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: #081321;
+  color: #f4f7fb;
+  border: 1px solid #40536b;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.question-bank-page textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.question-bank-page input:focus,
+.question-bank-page select:focus,
+.question-bank-page textarea:focus {
+  outline: none;
+  border-color: #f3ad45;
+}
+
+.question-bank-page select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.question-bank-page .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.question-bank-page button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.question-bank-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.question-bank-page section > p {
+  line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+  .question-bank-page {
+    padding: 24px 15px 50px;
+  }
+
+  .question-bank-page .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .question-bank-page section {
+    padding: 17px;
+  }
+}
+/* Question Bank pages: avoid sticky header covering content */
+body:has(.question-bank-page) .header {
+  position: relative;
+}
+
+/* Admin Dashboard Management Cards */
+
+.admin-management-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.admin-card-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.admin-management-card h2 {
+  margin: 8px 0;
+}
+
+.admin-card-button {
+  align-self: flex-start;
+  margin-top: auto;
+  text-align: center;
+}
+
+.admin-planned-button {
+  background: #33465d;
+  color: #ffffff;
+}
+
+.admin-card-button:hover {
+  filter: brightness(1.12);
+}
+
+.admin-management-card p {
+  margin-bottom: 14px;
+}
+
+/* ==========================================
+   ASSAM ASTRA - MOCK TEST BUILDER DESIGN
+========================================== */
+
+.admin-create-test-link,
+.builder-create-question-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 21px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffd18a, #f3ad45);
+  color: #172235 !important;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid #f3ad45;
+  transition: all .2s ease;
+}
+
+.admin-create-test-link:hover,
+.builder-create-question-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px #f3ad4530;
+}
+
+/* Main builder layout */
+
+.mock-test-builder-page {
+  min-height: 100vh;
+  background: #081321;
+  color: #f4f7fb;
+  padding: 35px 20px 75px;
+}
+
+.mock-test-builder-page > div {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.mock-test-builder-page header {
+  margin: 30px 0;
+}
+
+.mock-test-builder-page header h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.mock-test-builder-page header p {
+  color: #9aabc0;
+}
+
+/* Builder sections */
+
+.mock-test-builder-page form > section {
+  display: block;
+  width: 100%;
+  padding: 25px;
+  margin-bottom: 22px;
+  border: 1px solid #293b50;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #132338, #0f1c2c);
+}
+
+.mock-test-builder-page section h2 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.mock-test-builder-page section p {
+  line-height: 1.7;
+}
+
+/* Form fields */
+
+.mock-test-builder-page label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #c5d2df;
+  font-size: 13px;
+}
+
+.mock-test-builder-page input:not([type="checkbox"]),
+.mock-test-builder-page textarea,
+.mock-test-builder-page select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid #40536b;
+  background: #081321;
+  color: #f4f7fb;
+  font: inherit;
+  font-size: 14px;
+}
+
+.mock-test-builder-page input:focus,
+.mock-test-builder-page textarea:focus,
+.mock-test-builder-page select:focus {
+  outline: none;
+  border-color: #f3ad45;
+}
+
+.mock-test-builder-page textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Buttons */
+
+.mock-test-builder-page button {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.mock-test-builder-page button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Question cards */
+
+.mock-test-builder-page form > section label:has(input[type="checkbox"]) {
+  padding: 17px;
+  border: 1px solid #293b50;
+  border-radius: 11px;
+  background: #081321;
+}
+
+.mock-test-builder-page input[type="checkbox"] {
+  accent-color: #f3ad45;
+  width: 17px;
+  height: 17px;
+}
+
+/* Save test button */
+
+.mock-test-builder-page button[type="submit"] {
+  padding: 13px 23px;
+  background: #f3ad45;
+  color: #172235;
+  font-weight: 800;
+  border: none;
+}
+
+.mock-test-builder-page button[type="submit"]:hover {
+  background: #ffd18a;
+}
+
+@media(max-width:650px) {
+  .mock-test-builder-page {
+    padding: 22px 14px 55px;
+  }
+
+  .mock-test-builder-page form > section {
+    padding: 17px;
+  }
+
+  .admin-create-test-link,
+  .builder-create-question-link {
+    width: 100%;
+  }
+}

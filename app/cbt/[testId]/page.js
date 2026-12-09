@@ -382,19 +382,54 @@ export default function CBTExamPage() {
     );
   }
 
-  if (error && !test) {
-    return (
-      <main className="cbt-page">
-        <div className="cbt-message cbt-error">
-          {error}
+if (error && !test) {
+  const isLoginRequired = error.includes("Please log in");
+
+  return (
+    <main className="cbt-page">
+      <div className="cbt-message cbt-error">
+        <h2>
+          {isLoginRequired
+            ? "Login Required"
+            : "Unable to Open Examination"}
+        </h2>
+
+        <p>
+          {isLoginRequired
+            ? "Please sign in to your ASSAM ASTRA student account before starting this examination."
+            : error}
+        </p>
+
+        <div className="cbt-error-actions">
+          {isLoginRequired && (
+            <button
+              className="cbt-primary"
+              onClick={() =>
+                router.push(
+                  `/login?next=${encodeURIComponent(`/cbt/${testId}`)}`
+                )
+              }
+            >
+              Sign In to Continue →
+            </button>
+          )}
+
+          <button
+            className="cbt-secondary"
+            onClick={() => router.push("/mock-tests")}
+          >
+            ← Back to Mock Tests
+          </button>
         </div>
 
-        <button onClick={() => router.push("/dashboard")}>
-          Return to Dashboard
-        </button>
-      </main>
-    );
-  }
+        <p className="cbt-help-text">
+          ASSAM ASTRA · Student Examination Portal
+        </p>
+      </div>
+    </main>
+  );
+}
+
 
   if (result) {
     return (
